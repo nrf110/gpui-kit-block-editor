@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## 0.1.1
+
+- Removed the **Add block** button and shortcut legend beneath the document. Press Enter to add a block. The bottom edge still accepts drops.
+
 ## [0.1.0](https://github.com/nrf110/gpui-kit-block-editor/releases/tag/v0.1.0) - 2026-12-05
 
 ### Added
