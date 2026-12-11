@@ -2871,37 +2871,13 @@ impl Render for BlockEditor {
             }
         }
         let append = self.with_drop_target(
-                div()
-                    .id("append-section")
-                    .p_3()
-                    .rounded_lg(),
-                DropTarget {
-                    parent: None,
-                    before: None,
-                },
-                cx,
-            )
-                .child(
-                    self.style_button(Button::new("add-section"))
-                        .label("+ Add block")
-                        .on_click(cx.listener(|this, _, window, cx| {
-                            match this.insert_section(None, "", window, cx) {
-                                Ok(id) => {
-                                    if let Some(view) = this.views.get(&id) {
-                                        view.editor.update(cx, |state, cx| state.focus(window, cx));
-                                    }
-                                }
-                                Err(error) => this.error = Some(error.to_string()),
-                            }
-                        })),
-                )
-                .child(
-                    div()
-                        .mt_2()
-                        .text_xs()
-                        .text_color(cx.theme().muted_foreground)
-                        .child("Enter: new block · Tab / Shift+Tab: nesting · Shift-click grip: range · Cmd/Ctrl-click: toggle · Alt/Option-click: whole list · Drag across lists or to list edges / bottom to escape · Esc: clear selection"),
-                );
+            div().id("append-section").h_2(),
+            DropTarget {
+                parent: None,
+                before: None,
+            },
+            cx,
+        );
         #[cfg(test)]
         let append = {
             use gpui_kit::test::TestSupportExt;

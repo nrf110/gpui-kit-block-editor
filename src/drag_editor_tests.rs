@@ -229,7 +229,7 @@ fn range_and_toggle_selection_drag_in_document_order_and_undo_once(cx: &mut Test
             cx,
         );
         drag_grip(&editor, &d, SharedString::from(a.clone()), window, cx);
-        window.hover("add-section", cx);
+        window.hover("append-section", cx);
         editor.update(cx, |editor, cx| {
             editor.apply_update(&update, window, cx).unwrap()
         });

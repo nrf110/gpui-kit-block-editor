@@ -230,7 +230,7 @@ fn section_controls_follow_hover_and_trash_deletes_only_its_section(cx: &mut Tes
         );
     });
     cx.update_window(handle, |_, window, cx| {
-        window.hover("add-section", cx);
+        window.hover("append-section", cx);
         assert!(
             !window
                 .try_find(("block-menu", 0usize))
@@ -357,7 +357,7 @@ fn diagram_toggle_switches_views_and_preserves_edits(cx: &mut TestAppContext) {
                 .try_find(("section-source", 1usize))
                 .is_some_and(|view| view.visible())
         );
-        window.hover("add-section", cx);
+        window.hover("append-section", cx);
         assert!(
             !window
                 .try_find(("toggle-preview", 1usize))

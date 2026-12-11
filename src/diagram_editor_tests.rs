@@ -93,7 +93,7 @@ fn hover_expand_opens_a_window_sized_diagram_and_camera_controls_do_not_edit(
     finish(handle, cx);
     let before = editor.read_with(cx, |editor, _| editor.document.encode_state());
     cx.update_window(handle, |_, window, cx| {
-        window.hover("add-section", cx);
+        window.hover("append-section", cx);
         assert!(
             !window
                 .try_find(("expand-preview", 0usize))
